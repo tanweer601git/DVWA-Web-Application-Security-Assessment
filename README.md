@@ -313,6 +313,9 @@ The browser successfully executed the supplied JavaScript and displayed an alert
 
 The successful execution demonstrated that the client-side handling of the user-controlled parameter could result in JavaScript execution.
 
+<img width="1580" height="615" alt="apktool" src="dom-xss-baseline.png" />
+dom-xss-baseline.png
+
 <img width="1580" height="615" alt="apktool" src="" />
 
 

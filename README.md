@@ -286,4 +286,55 @@ Because the content is stored, the vulnerability may affect multiple users who a
 - Implement an appropriate Content Security Policy.
 - Use secure HTTP response headers.
 - Treat all user-generated content as untrusted.
+
+### Finding 5: DOM-Based Cross-Site Scripting (XSS)
+
+**Severity:** Medium-High
+
+**Status:** Confirmed
+
+**Affected Module:** `/vulnerabilities/xss_d/`
+
+#### Description
+
+The DVWA DOM-Based XSS module was found vulnerable to client-side cross-site scripting.
+
+The application processes user-controlled data from the `default` URL parameter and uses it within the client-side page without sufficient protection.
+
+#### Evidence
+
+The following controlled input was supplied through the `default` URL parameter:
+
+`<script>alert('DOM-XSS')</script>`
+
+The browser successfully executed the supplied JavaScript and displayed an alert containing:
+
+`DOM-XSS`
+
+The successful execution demonstrated that the client-side handling of the user-controlled parameter could result in JavaScript execution.
+
+<img width="1580" height="615" alt="apktool" src="" />
+
+
+#### Security Impact
+
+DOM-Based XSS could potentially allow an attacker to:
+
+- Execute JavaScript in a victim's browser.
+- Modify the application's DOM.
+- Manipulate displayed content.
+- Perform unauthorized client-side actions.
+- Potentially access information available to JavaScript.
+
+The impact depends on how the vulnerable client-side functionality is used within the application.
+
+#### Recommendation
+
+- Avoid inserting untrusted data into dangerous DOM sinks.
+- Prefer safe DOM APIs such as `textContent` where appropriate.
+- Validate and safely handle URL parameters.
+- Avoid unsafe use of `innerHTML`, `document.write`, and similar APIs.
+- Implement an appropriate Content Security Policy.
+- Review client-side JavaScript for unsafe data flows.
+- Treat URL parameters and other client-controlled data as untrusted.
   

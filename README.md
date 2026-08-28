@@ -86,8 +86,10 @@ This demonstrated that the supplied input could influence the underlying SQL que
 <img width="1280" height="515" alt="apktool" src="SQL Injection (Blind).png" />
 SQL Injection (Blind).png
 
-<img width="1280" height="515" alt="apktool" src="SQL Injection (Blind).png" />
+<img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
+Vulnerability SQL Injection.png
 
+<img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
 
 #### Security Impact
 

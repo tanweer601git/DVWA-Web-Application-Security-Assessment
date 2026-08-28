@@ -83,9 +83,6 @@ caused the application to return multiple database records.
 
 This demonstrated that the supplied input could influence the underlying SQL query.
 
-<img width="1280" height="515" alt="apktool" src="" />
-SQL Injection (Blind).png
-
 <img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
 Vulnerability SQL Injection.png
 

@@ -260,7 +260,8 @@ The browser successfully executed the stored JavaScript and displayed an alert c
 
 This confirmed that user-controlled content could be stored and later executed when rendered by the application.
 
-<img width="1580" height="615" alt="apktool" src="" />
+<img width="1580" height="615" alt="apktool" src="xss-stored-success.png" />
+xss-stored-success.png
 
 #### Security Impact
 

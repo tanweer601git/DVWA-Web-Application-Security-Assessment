@@ -83,7 +83,7 @@ caused the application to return multiple database records.
 
 This demonstrated that the supplied input could influence the underlying SQL query.
 
-<img width="1280" height="515" alt="apktool" src="SQL Injection (Blind).png" />
+<img width="1280" height="515" alt="apktool" src="" />
 SQL Injection (Blind).png
 
 <img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
@@ -152,7 +152,9 @@ returned:
 
 The difference between the true and false responses confirmed that user-controlled input was influencing the underlying database query.
 
-<img width="1580" height="615" alt="apktool" src="" />
+<img width="1580" height="615" alt="apktool" src="SQL Injection (Blind).png" />
+SQL Injection (Blind).png
+
 
 #### Security Impact
 

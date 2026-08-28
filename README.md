@@ -110,3 +110,67 @@ In a real-world application, SQL Injection could potentially allow an attacker t
 - Avoid exposing SQL/database errors to users.
 - Conduct regular secure code reviews and vulnerability assessments.
 
+### Finding 2: Blind SQL Injection
+
+**Severity:** High
+
+**Status:** Confirmed
+
+**Affected Module:** `/vulnerabilities/sqli_blind/`
+
+#### Description
+
+The DVWA Blind SQL Injection module was found vulnerable to Boolean-based Blind SQL Injection.
+
+The application provided different responses depending on whether a supplied Boolean condition evaluated as true or false.
+
+#### Evidence
+
+A baseline request using:
+
+`1`
+
+returned:
+
+`User ID exists in the database.`
+
+A true Boolean condition using:
+
+`1' AND '1'='1`
+
+also returned:
+
+`User ID exists in the database.`
+
+A false Boolean condition using:
+
+`1' AND '1'='2`
+
+returned:
+
+`User ID is MISSING from the database.`
+
+The difference between the true and false responses confirmed that user-controlled input was influencing the underlying database query.
+
+<img width="1580" height="615" alt="apktool" src="" />
+
+#### Security Impact
+
+Blind SQL Injection could potentially allow an attacker to:
+
+- Infer information from the application's database.
+- Determine whether database conditions are true or false.
+- Extract information through repeated queries.
+- Bypass intended application logic.
+- Potentially access or manipulate database information.
+
+#### Recommendation
+
+- Use parameterized queries and prepared statements.
+- Avoid dynamically constructing SQL queries with user input.
+- Validate user-controlled input.
+- Apply least-privilege permissions to database accounts.
+- Implement secure error handling.
+- Conduct regular application security testing.
+- Perform secure code reviews of database-related functionality.
+

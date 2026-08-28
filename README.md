@@ -53,146 +53,54 @@ The assessment includes testing and documentation of vulnerabilities such as:
 ## Findings
 
 
+### Finding 1: SQL Injection
 
-## 1. SQL Injection
+**Severity:** High
 
+**Status:** Confirmed
 
-SQL Injection is a web application vulnerability that occurs when user-supplied input is directly incorporated into SQL queries without proper validation or parameterization.
+**Affected Module:** `/vulnerabilities/sqli/`
 
-In this assessment, the DVWA SQL Injection module was tested at the **Low** security level.
+#### Description
 
-### Testing
+The DVWA SQL Injection module was found vulnerable to SQL Injection due to insufficient handling of user-controlled input.
 
-The SQL Injection functionality was accessed through:
+The application appears to incorporate the supplied User ID directly into a database query without adequate parameterization.
 
-`/vulnerabilities/sqli/`
+#### Evidence
 
-A normal User ID such as:
+A baseline request using:
 
-```text
-1
+`1`
 
- Result :
+returned a single user record.
 
-The application returned multiple database records instead of only the expected record.
+A controlled SQL Injection test using:
 
-The response demonstrated that the supplied input was interpreted as part of the SQL statement.
+`1' OR '1'='1`
 
-The test successfully confirmed SQL Injection in the DVWA laboratory environment.
+caused the application to return multiple database records.
 
- Evidence :
-
-Baseline request using User ID 1
-SQL Injection test using 1' OR '1'='1
-Multiple database records returned by the application
+This demonstrated that the supplied input could influence the underlying SQL query.
 
 
+#### Security Impact
 
-Security Impact
+In a real-world application, SQL Injection could potentially allow an attacker to:
 
-If present in a real-world application, SQL Injection may allow an attacker to:
+- Access unauthorized database records.
+- Extract sensitive application information.
+- Bypass application logic.
+- Modify or delete database information.
+- Potentially affect additional database functionality depending on database privileges.
 
-Bypass application logic
-Access unauthorized database records
-Modify or delete database information
-Extract sensitive application data
-Potentially compromise other application functionality
+#### Recommendation
 
-Severity :: High
-
-Remediation
-
-Recommended defensive measures include:
-
-Use parameterized queries and prepared statements.
-Never concatenate untrusted input directly into SQL queries.
-Validate input according to expected data types.
-Apply least-privilege permissions to database accounts.
-Use secure database access libraries.
-Implement appropriate error handling without exposing SQL details.
-Perform regular security testing and code reviews.
-
-### 2. Blind SQL Injection
-
-Status: Tested
-
-The Blind SQL Injection module was tested by observing differences in application responses based on the supplied input.
-
-Evidence and analysis will be documented with screenshots.
-
-### 3. Reflected Cross-Site Scripting (XSS)
-
-Status: Tested
-
-The Reflected XSS module was tested to determine whether user-controlled input could be reflected and interpreted as executable client-side content.
-
-Evidence and analysis will be documented with screenshots.
-
-### 4. Stored Cross-Site Scripting (XSS)
-
-Status: Tested
-
-The Stored XSS module was tested to demonstrate how malicious client-side content can persist within the application and execute when the affected content is displayed.
-
-Evidence and analysis will be documented with screenshots.
-
-### 5. DOM-Based Cross-Site Scripting (XSS)
-
-Status: Confirmed
-
-The DOM-Based XSS module was tested through the `default` URL parameter.
-
-A controlled proof-of-concept demonstrated successful JavaScript execution in the browser within the isolated DVWA laboratory.
-
-Evidence:
-
-- Baseline DVWA page
-- Controlled input reflection
-- Successful JavaScript execution
-
-## Risk Analysis
-
-The identified vulnerabilities demonstrate common weaknesses that can affect real-world web applications when input validation, output encoding, query handling, and secure development practices are insufficient.
-
-The severity and potential impact of each vulnerability depend on the affected application, available privileges, exposed functionality, and the type of data that could be accessed or manipulated.
-
-## Recommendations
-
-Recommended defensive measures include:
-
-- Validate and sanitize user-controlled input.
-- Use parameterized queries and prepared statements for database operations.
-- Apply context-appropriate output encoding.
-- Avoid unsafe DOM manipulation with untrusted data.
-- Implement secure authentication and session management.
-- Apply the principle of least privilege.
-- Keep application components and dependencies updated.
-- Implement security headers such as an appropriate Content Security Policy.
-- Perform regular vulnerability assessments and security testing.
-- Follow secure software development practices.
-
-## Lessons Learned
-
-This project helped me understand that web application security testing is not only about identifying vulnerabilities.
-
-It is also about understanding:
-
-- Where the input enters the application.
-- How the application processes the input.
-- Why the behavior is vulnerable.
-- What impact the vulnerability could have.
-- How the vulnerability can be prioritized.
-- How the issue can be properly remediated.
-
-Working with DVWA provided practical experience with common web application vulnerabilities in a controlled environment.
-
-## Evidence
-
-Screenshots and supporting evidence are included throughout this repository to document the testing process and results.
-
-## Disclaimer
-
-This project was performed exclusively against an intentionally vulnerable application in an isolated local laboratory environment for educational and cybersecurity training purposes.
-
-No unauthorized systems, applications, or third-party infrastructure were targeted.
+- Use parameterized queries and prepared statements.
+- Never concatenate untrusted input directly into SQL queries.
+- Validate input according to the expected data type and format.
+- Apply least-privilege permissions to the database account.
+- Implement secure database access practices.
+- Avoid exposing SQL/database errors to users.
+- Conduct regular secure code reviews and vulnerability assessments.
 

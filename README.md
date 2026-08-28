@@ -316,8 +316,8 @@ The successful execution demonstrated that the client-side handling of the user-
 <img width="1580" height="615" alt="apktool" src="dom-xss-baseline.png" />
 dom-xss-baseline.png
 
-<img width="1580" height="615" alt="apktool" src="" />
-
+<img width="1580" height="615" alt="apktool" src="dom-xss-poc.png" />
+dom-xss-poc.png
 
 #### Security Impact
 

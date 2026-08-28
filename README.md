@@ -202,7 +202,9 @@ This confirmed that the supplied input was interpreted as executable JavaScript.
 <img width="1580" height="615" alt="apktool" src="Vulnerability Reflected Cross Site Scripting (XSS).png" />
 Vulnerability Reflected Cross Site Scripting (XSS).png
 
-<img width="1580" height="615" alt="apktool" src="Vulnerability Reflected Cross Site Scripting (XSS).png" />
+<img width="1580" height="615" alt="apktool" src="xss-reflected-success.png" />
+xss-reflected-success.png
+
 
 #### Security Impact
 

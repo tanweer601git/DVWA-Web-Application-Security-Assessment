@@ -173,3 +173,53 @@ Blind SQL Injection could potentially allow an attacker to:
 - Conduct regular application security testing.
 - Perform secure code reviews of database-related functionality.
 
+### Finding 3: Reflected Cross-Site Scripting (XSS)
+
+**Severity:** Medium-High
+
+**Status:** Confirmed
+
+**Affected Module:** `/vulnerabilities/xss_r/`
+
+#### Description
+
+The DVWA Reflected Cross-Site Scripting module was found vulnerable to reflected XSS.
+
+User-controlled input was reflected by the application without sufficient output encoding, allowing the supplied JavaScript to execute in the browser.
+
+#### Evidence
+
+A controlled proof-of-concept was submitted:
+
+`<script>alert('XSS')</script>`
+
+The browser successfully executed the supplied JavaScript and displayed an alert containing:
+
+`XSS`
+
+This confirmed that the supplied input was interpreted as executable JavaScript.
+
+<img width="1580" height="615" alt="apktool" src="SQL Injection (Blind).png" />
+
+
+#### Security Impact
+
+Reflected XSS could potentially allow an attacker to:
+
+- Execute JavaScript in a victim's browser.
+- Manipulate web page content.
+- Perform unauthorized actions through a victim's browser.
+- Potentially access information available to client-side scripts.
+- Conduct phishing or social-engineering attacks using a trusted application domain.
+
+The actual impact depends on the application's authentication, session management, and security controls.
+
+#### Recommendation
+
+- Apply context-appropriate output encoding.
+- Validate user-controlled input.
+- Avoid inserting untrusted input directly into HTML.
+- Use frameworks with automatic output escaping.
+- Implement an appropriate Content Security Policy (CSP).
+- Use secure HTTP response headers.
+- Review client-side JavaScript for unsafe handling of untrusted data.

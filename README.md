@@ -227,3 +227,62 @@ The actual impact depends on the application's authentication, session managemen
 - Implement an appropriate Content Security Policy (CSP).
 - Use secure HTTP response headers.
 - Review client-side JavaScript for unsafe handling of untrusted data.
+
+### Finding 4: Stored Cross-Site Scripting (XSS)
+
+**Severity:** High
+
+**Status:** Confirmed
+
+**Affected Module:** `/vulnerabilities/xss_s/`
+
+#### Description
+
+The DVWA Stored Cross-Site Scripting module was found vulnerable to Stored XSS.
+
+User-controlled content submitted through the guestbook was stored by the application and subsequently rendered without sufficient output encoding.
+
+#### Evidence
+
+A test user named:
+
+`Test User`
+
+was created.
+
+The following controlled proof-of-concept was submitted in the Message field:
+
+`<script>alert('Stored XSS')</script>`
+
+The browser successfully executed the stored JavaScript and displayed an alert containing:
+
+`Stored XSS`
+
+This confirmed that user-controlled content could be stored and later executed when rendered by the application.
+
+<img width="1580" height="615" alt="apktool" src="" />
+
+#### Security Impact
+
+Stored XSS can potentially affect users who view the malicious content.
+
+Potential impacts include:
+
+- JavaScript execution in users' browsers.
+- Manipulation of application content.
+- Unauthorized client-side actions.
+- Phishing or social-engineering attacks.
+- Potential access to information exposed to client-side scripts.
+
+Because the content is stored, the vulnerability may affect multiple users who access the affected page.
+
+#### Recommendation
+
+- Validate and sanitize user input.
+- Apply context-specific output encoding before displaying stored content.
+- Use secure frameworks with automatic HTML escaping.
+- Avoid rendering untrusted input as executable HTML or JavaScript.
+- Implement an appropriate Content Security Policy.
+- Use secure HTTP response headers.
+- Treat all user-generated content as untrusted.
+  

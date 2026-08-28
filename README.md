@@ -89,7 +89,6 @@ SQL Injection (Blind).png
 <img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
 Vulnerability SQL Injection.png
 
-<img width="1280" height="515" alt="apktool" src="Vulnerability SQL Injection.png" />
 
 #### Security Impact
 
